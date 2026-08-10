@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop">
+  <id>com.anthropic.Claude</id>
+  <name>Claude Desktop</name>
+  <project_license>LicenseRef-proprietary=https://www.anthropic.com/legal/consumer-terms</project_license>
+  <developer id="com.anthropic">
+    <name>Anthropic PBC</name>
+  </developer>
+  <summary>AI assistant for chat, coding, and analysis</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <url type="homepage">https://claude.ai</url>
+  <url type="bugtracker">https://github.com/anthropics/claude-code/issues</url>
+  <url type="help">https://code.claude.com/docs/en/desktop</url>
+  <launchable type="desktop-id">com.anthropic.Claude.desktop</launchable>
+  <description>
+    <p>
+      Claude Desktop gives you direct access to Claude, Anthropic's AI assistant,
+      in a native desktop application. Chat, write and edit code with Claude Code,
+      analyze documents, and get help with complex tasks.
+    </p>
+    <p>
+      Features include Chat, Cowork, and Claude Code modes with parallel sessions,
+      visual diff review, an integrated terminal and editor, and live app preview.
+    </p>
+    <p>
+      Requires a claude.ai subscription or organization SSO account.
+    </p>
+    <p>
+      This flatpak is community-maintained and is not officially supported by Anthropic.
+    </p>
+  </description>
+  <provides>
+    <id>com.anthropic.Claude.desktop</id>
+  </provides>
+  <releases>
+    <release version="1.26832.0" date="2026-08-10">
+      <description/>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">moderate</content_attribute>
+  </content_rating>
+</component>

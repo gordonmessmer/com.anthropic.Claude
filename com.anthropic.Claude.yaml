@@ -1,0 +1,61 @@
+id: com.anthropic.Claude
+base: org.electronjs.Electron2.BaseApp
+base-version: '25.08'
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: claude-desktop
+separate-locales: false
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --share=network
+  # Secrets storage (gnome-keyring / kwallet)
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.kde.kwalletd6
+  # Notifications and tray icons
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.Notifications
+  # Inhibit sleep/screensaver during long-running operations
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.gnome.SessionManager
+  # File access for opening projects
+  - --filesystem=home
+  # Use same mouse cursors as host
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: claude-desktop
+    buildsystem: simple
+    build-commands:
+      - |
+        ar p claude-desktop.deb data.tar.xz |
+          xz -d |
+          tar xf - \
+            --exclude='./usr/share/doc' \
+            --exclude='./usr/share/lintian'
+      - mv "usr/lib/claude-desktop" "${FLATPAK_DEST}/claude-desktop"
+      - install -Dm0644 "usr/share/applications/com.anthropic.Claude.desktop" "${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop"
+      - |
+        for size in 16 32 48 128 256; do
+          install -Dm0644 "usr/share/icons/hicolor/${size}x${size}/apps/claude-desktop.png" "${FLATPAK_DEST}/share/icons/hicolor/${size}x${size}/apps/${FLATPAK_ID}.png"
+        done
+      - install -Dm0755 claude-desktop.sh "${FLATPAK_DEST}/bin/claude-desktop"
+      - install -Dm0644 "${FLATPAK_ID}.metainfo.xml" "${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml"
+      - desktop-file-edit --set-key=Exec --set-value='claude-desktop %U' "${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop"
+      - desktop-file-edit --set-key=Icon --set-value="${FLATPAK_ID}" "${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop"
+      - patch-electron-desktop-filename "${FLATPAK_DEST}/claude-desktop/resources/app.asar"
+    sources:
+      - type: file
+        dest-filename: claude-desktop.deb
+        url: https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_1.26832.0_amd64.deb
+        sha256: 2bc6f0d4109bb43b307696e1128df53fbf393ef98f947a7869948642450245d7
+        only-arches:
+          - x86_64
+      - type: file
+        path: claude-desktop.sh
+      - type: file
+        path: com.anthropic.Claude.metainfo.xml
