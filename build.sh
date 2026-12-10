@@ -12,15 +12,15 @@ if (( ${#missing[@]} )); then
     exit 1
 fi
 
-if ! flatpak info org.freedesktop.Sdk//25.08 &>/dev/null || \
-   ! flatpak info org.freedesktop.Platform//25.08 &>/dev/null; then
+if ! flatpak info org.freedesktop.Sdk//26.08 &>/dev/null || \
+   ! flatpak info org.freedesktop.Platform//26.08 &>/dev/null; then
     echo "Installing required Flatpak runtimes..."
-    flatpak install -y flathub org.freedesktop.Sdk//25.08 org.freedesktop.Platform//25.08
+    flatpak install -y flathub org.freedesktop.Sdk//26.08 org.freedesktop.Platform//26.08
 fi
 
-if ! flatpak info org.electronjs.Electron2.BaseApp//25.08 &>/dev/null; then
+if ! flatpak info org.electronjs.Electron2.BaseApp//26.08 &>/dev/null; then
     echo "Installing Electron base app..."
-    flatpak install -y flathub org.electronjs.Electron2.BaseApp//25.08
+    flatpak install -y flathub org.electronjs.Electron2.BaseApp//26.08
 fi
 
 echo "Building Claude Desktop Flatpak..."
