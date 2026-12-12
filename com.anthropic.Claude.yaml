@@ -51,10 +51,18 @@ modules:
     sources:
       - type: file
         dest-filename: claude-desktop.deb
-        url: https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_1.26832.0_amd64.deb
-        sha256: 2bc6f0d4109bb43b307696e1128df53fbf393ef98f947a7869948642450245d7
+        url: https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.9903.1_amd64.deb
+        sha256: 8b615bee7356063648abccaf8e8213bfd0bea095f57fb25415d0ab207a333ae3
         only-arches:
           - x86_64
+        # Lets flatpak-external-data-checker bump url/sha256 (see build.sh --update)
+        x-checker-data:
+          type: debian-repo
+          package-name: claude-desktop
+          root: https://downloads.claude.ai/claude-desktop/apt/stable
+          dist: stable
+          component: main
+          is-main-source: true
       - type: file
         path: claude-desktop.sh
       - type: file
