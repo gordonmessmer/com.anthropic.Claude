@@ -28,7 +28,13 @@ Or launch **Claude** from your application menu.
 
 ## Update
 
-Update the `url` and `sha256` in `com.anthropic.Claude.yaml` to point to a newer `.deb`, then re-run `./build.sh`.
+```bash
+./build.sh --update
+```
+
+This runs [flatpak-external-data-checker](https://github.com/flathub-infra/flatpak-external-data-checker) (installed automatically on first use), which looks up the newest `claude-desktop` package in Anthropic's apt repository. When it finds one, it rewrites the `url` and `sha256` in `com.anthropic.Claude.yaml`, adds a `<release>` entry to `com.anthropic.Claude.metainfo.xml`, and then builds. Commit those two files to pin the new version.
+
+Without `--update`, `./build.sh` builds whichever version the manifest currently pins.
 
 ## Uninstall
 
